@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>A/L Study Buddy</title>
+<style>
+:root{--bg:#f3f6fc;--card:#fff;--ink:#172033;--muted:#65718a;--blue:#3157d5;--line:#e4e9f2;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Sinhala",sans-serif}
+header{background:linear-gradient(135deg,#172554,#3157d5);color:#fff;padding:24px 18px 28px;border-radius:0 0 24px 24px}
+h1{font-size:24px;margin:0 0 5px}header p{margin:0;color:#dbe5ff;font-size:14px}
+main{max-width:760px;margin:auto;padding:16px}
+nav{display:flex;gap:8px;overflow:auto;margin:0 0 14px}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:12px;font-weight:650}
+nav button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #1c2c5010}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:16px;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#f5f7ff;border-radius:13px;padding:12px}.stat b{display:block;font-size:22px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d8dfeb;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:95px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.primary{background:var(--blue);color:white;border:0;border-radius:11px;padding:11px 15px;font-weight:700;margin-top:12px}
+button.secondary{background:#eef2ff;color:#2946ad;border:0;border-radius:10px;padding:9px 12px;font-weight:650}
+button.danger{background:#fff0f0;color:#a52a2a;border:0;border-radius:10px;padding:8px 10px}
+.item{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.item:first-child{border-top:0}.item p{margin:4px 0 0;color:var(--muted);font-size:13px;white-space:pre-wrap}
+small,.muted{color:var(--muted)}.progress{height:9px;background:#e8edf7;border-radius:20px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:var(--green);width:0}
+.hidden{display:none!important}.check{width:auto;margin-right:7px;accent-color:var(--green)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:430px){.grid{gap:6px}.stat{padding:9px}.stat b{font-size:19px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>📚 A/L Study Buddy</h1><p>ඔයාගේ පාඩම්, සටහන් සහ දිනපතා ප්‍රගතිය එකම තැනක</p></header>
+<main>
+<nav>
+<button class="active" data-tab="home">මුල් පිටුව</button>
+<button data-tab="add">පාඩමක් එක් කරන්න</button>
+<button data-tab="notes">සටහන්</button>
+<button data-tab="history">ප්‍රගතිය</button>
+</nav>
+<section id="home">
+<div class="card"><h2>අදගේ ප්‍රගතිය</h2><div class="grid">
+<div class="stat"><b id="todayCount">0</b><span>අද කළ පාඩම්</span></div>
+<div class="stat"><b id="totalCount">0</b><span>මුළු පාඩම්</span></div>
+<div class="stat"><b id="doneCount">0</b><span>සම්පූර්ණ කළ</span></div>
+</div><div class="progress"><span id="bar"></span></div><p class="muted" id="progressText">තවම පාඩම් එක් කරලා නැහැ.</p></div>
+<div class="card"><h2>අදට කරන්න තියෙන පාඩම්</h2><div id="todayList" class="muted">තවම පාඩම් නැහැ. “පාඩමක් එක් කරන්න” තෝරන්න.</div></div>
+<div class="card"><h2>විෂය අනුව ප්‍රගතිය</h2><div id="subjectStats"></div></div>
+</section>
+<section id="add" class="hidden">
+<div class="card"><h2>අලුත් පාඩමක් එක් කරන්න</h2>
+<label>විෂය</label><select id="subject"><option>Economics</option><option>French</option><option>IT</option></select>
+<label>පාඩමේ නම</label><input id="lesson" placeholder="උදා: ඉල්ලුම සහ සැපයුම">
+<div class="row"><div><label>දිනය</label><input id="date" type="date"></div><div><label>කාලය (මිනිත්තු)</label><input id="minutes" type="number" min="1" placeholder="උදා: 60"></div></div>
+<label>කෙටි සටහන (අවශ්‍ය නම්)</label><textarea id="detail" placeholder="අද ඉගෙනගත් දේ..."></textarea>
+<button class="primary" id="saveLesson">පාඩම Save කරන්න</button>
+</div>
+</section>
+<section id="notes" class="hidden">
+<div class="card"><h2>සටහන්</h2><label>විෂය</label><select id="noteSubject"><option>Economics</option><option>French</option><option>IT</option></select>
+<label>මාතෘකාව</label><input id="noteTitle" placeholder="සටහනේ මාතෘකාව">
+<label>සටහන</label><textarea id="noteBody" placeholder="මෙතැන සටහන් ලියන්න..."></textarea>
+<button class="primary" id="saveNote">සටහන Save කරන්න</button></div>
+<div class="card"><h2>Save කළ සටහන්</h2><div id="noteList" class="muted">තවම සටහන් නැහැ.</div></div>
+</section>
+<section id="history" class="hidden">
+<div class="card"><h2>පාඩම් ඉතිහාසය</h2><div id="historyList" class="muted">තවම වාර්තා නැහැ.</div></div>
+<div class="card"><h2>දත්ත ආරක්ෂා කරගන්න</h2><p class="muted">දත්ත මේ browser එකේම Save වෙනවා. Browser data මකා දැමුවොත් නැති විය හැකි නිසා Backup එකක් ගන්න.</p><button class="secondary" id="backup">Backup එක Download කරන්න</button> <label>Backup එකෙන් නැවත ලබාගන්න</label><input type="file" id="restore" accept="application/json"></div>
+</section>
+<footer>ඔයාගේ ඉගෙනීමේ ගමනට සුබ පැතුම්! 🌱</footer>
+</main>
+<script>
+const KEY='alStudyBuddy_v1';
+let data={lessons:[],notes:[]};
+try{data=JSON.parse(localStorage.getItem(KEY))||data}catch(e){}
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString('en-CA');
+$('date').value=today();
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['home','add','notes','history'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab));render()});
+$('saveLesson').onclick=()=>{let name=$('lesson').value.trim();if(!name){alert('පාඩමේ නම ලියන්න.');return}data.lessons.push({id:Date.now(),subject:$('subject').value,name,date:$('date').value||today(),minutes:Number($('minutes').value)||0,detail:$('detail').value.trim(),done:false});$('lesson').value='';$('minutes').value='';$('detail').value='';persist();document.querySelector('[data-tab="home"]').click()};
+$('saveNote').onclick=()=>{let title=$('noteTitle').value.trim(),body=$('noteBody').value.trim();if(!title||!body){alert('මාතෘකාව සහ සටහන ලියන්න.');return}data.notes.unshift({id:Date.now(),subject:$('noteSubject').value,title,body,date:today()});$('noteTitle').value='';$('noteBody').value='';persist()};
+function delLesson(id){if(confirm('මේ පාඩම මකන්නද?')){data.lessons=data.lessons.filter(x=>x.id!==id);persist()}}
+function toggle(id){let x=data.lessons.find(x=>x.id===id);if(x)x.done=!x.done;persist()}
+function delNote(id){if(confirm('මේ සටහන මකන්නද?')){data.notes=data.notes.filter(x=>x.id!==id);persist()}}
+function render(){
+let done=data.lessons.filter(x=>x.done).length, total=data.lessons.length, todayItems=data.lessons.filter(x=>x.date===today());
+$('todayCount').textContent=todayItems.filter(x=>x.done).length;$('totalCount').textContent=total;$('doneCount').textContent=done;
+$('bar').style.width=(total?done/total*100:0)+'%';$('progressText').textContent=total?`${done} / ${total} පාඩම් සම්පූර්ණයි (${Math.round(done/total*100)}%).`:'තවම පාඩම් එක් කරලා නැහැ.';
+const lessonHTML=x=>`<div class="item"><div><label style="margin:0"><input class="check" type="checkbox" ${x.done?'checked':''} onchange="toggle(${x.id})">${esc(x.name)}</label><p>${esc(x.subject)} · ${esc(x.date)} ${x.minutes?'· '+x.minutes+' min':''}${x.detail?'<br>'+esc(x.detail):''}</p></div><button class="danger" onclick="delLesson(${x.id})">මකන්න</button></div>`;
+$('todayList').innerHTML=todayItems.length?todayItems.map(lessonHTML).join(''):'අදට පාඩම් දාලා නැහැ.';
+$('historyList').innerHTML=data.lessons.length?[...data.lessons].sort((a,b)=>b.date.localeCompare(a.date)).map(lessonHTML).join(''):'තවම වාර්තා නැහැ.';
+$('subjectStats').innerHTML=['Economics','French','IT'].map(s=>{let a=data.lessons.filter(x=>x.subject===s),d=a.filter(x=>x.done).length;return `<div style="margin:12px 0"><b>${s}</b><small> — ${d}/${a.length} සම්පූර්ණයි</small><div class="progress"><span style="width:${a.length?d/a.length*100:0}%"></span></div></div>`}).join('');
+$('noteList').innerHTML=data.notes.length?data.notes.map(n=>`<div class="item"><div><b>${esc(n.title)}</b><p>${esc(n.subject)} · ${esc(n.date)}<br>${esc(n.body)}</p></div><button class="danger" onclick="delNote(${n.id})">මකන්න</button></div>`).join(''):'තවම සටහන් නැහැ.';
+}
+$('backup').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='al-study-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('restore').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let v=JSON.parse(await f.text());if(!Array.isArray(v.lessons)||!Array.isArray(v.notes))throw Error();if(confirm('දැනට තියෙන දත්ත වෙනුවට Backup දත්ත දාන්නද?')){data=v;persist();alert('Backup එක ලබාගත්තා.')}}catch(err){alert('මෙය වලංගු Backup ගොනුවක් නොවේ.')}e.target.value=''};
+render();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
